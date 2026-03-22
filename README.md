@@ -124,3 +124,7 @@ No extra testing is performed, but example results are in a MathCAD Prime sheet 
    - B
    - tolerance
    - debug
+   - FF
+   - NF
+   - NFP
+   
