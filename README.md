@@ -65,35 +65,45 @@ Root = FRD%Find_Root ( A, B, FF,      tolerance=tol, debug=debug )   ! tol= and 
 
 Function Module:
 ```fortran
-Use kind_parameters_mod
+Module function_mod
 !
-Private
-Public :: Linear_Function, Linear_Function_P
+  Use kind_parameters_mod
 !
-Interface
-   Module Function Linear_Function ( x ) Result ( ans )
-      Real(KIND=rkind), Intent(in) :: x
-      Real(KIND=rkind)             :: ans
-   End Function Linear_Function
-   Module Function Linear_Function_P ( x ) Result ( ans )
-      Real(KIND=rkind), Intent(in) :: x
-      Real(KIND=rkind)             :: ans
-   End Function Linear_Function_P
-End Interface
+  Private
+  Public :: Linear_Function, Linear_Function_P
+!
+  Interface
+     Module Function Linear_Function ( x ) Result ( ans )
+        Real(KIND=rkind), Intent(in) :: x
+        Real(KIND=rkind)             :: ans
+     End Function Linear_Function
+     Module Function Linear_Function_P ( x ) Result ( ans )
+        Real(KIND=rkind), Intent(in) :: x
+        Real(KIND=rkind)             :: ans
+     End Function Linear_Function_P
+  End Interface
+!
+End Module function_mod
 ```
 
-Function Submodule:
+Function Submodule (NOTE: while the Fortran standard says this submodule name is unimportant to other modules, in FPM, if this submodule has the same name as ANY other submodule, then FPM fails in version 10.1):
 ```fortran
-Use kind_parameters_mod
+Submodule ( function_mod ) function_smod
+!
+  Use kind_parameters_mod
 !
 Contains
-   Module Procedure Linear_Function
-      ans = 4.0_rkind * x - 16.0_rkind
-   End Procedure Linear_Function
-   Module Procedure Linear_Function_P ( x ) Result ( ans )
-      ans = 4.0_rkind
-   End Procedure Linear_Function_P
-End Interface
+!
+  Interface
+     Module Procedure Linear_Function
+        ans = 4.0_rkind * x - 16.0_rkind
+     End Procedure Linear_Function
+     Module Procedure Linear_Function_P ( x ) Result ( ans )
+        ans = 4.0_rkind
+     End Procedure Linear_Function_P
+  End Interface
+!
+End Submodule function_smod
 ```
 
 # Called Objects
