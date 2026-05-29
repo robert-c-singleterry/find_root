@@ -35,7 +35,7 @@ Program test
   Integer(KIND=ikind)                                 :: i
   Real(KIND=rkind)                                    :: tol, Root
   Complex(KIND=rkind), Allocatable, Dimension(:)      :: CRoot
-  Logical                                             :: debug = .false.
+  Logical                                             :: debug = .true.
 !
   Procedure ( False_Func    ), Pointer                :: FF  => null()
   Procedure ( Newton_Func   ), Pointer                :: NF  => null()
@@ -64,7 +64,7 @@ Program test
 !====================================================================================================
 !
   FF  => Linear_Function
-  tol = 1.0e-13_rkind
+  tol = 1.0e-14_rkind
   Do i = 1, Ldimen
      Root = FRD%Find_Root ( LA(i), LB(i), FF, tol, debug )
      If ( abs ( Root - Lans(i) ) .gt. tol ) Then
@@ -97,7 +97,7 @@ Program test
 !====================================================================================================
 !
   FF  => Quadratic_Function
-  tol = 1.0e-13_rkind
+  tol = 1.0e-14_rkind
   Do i = 1, Qdimen
      Root = FRD%Find_Root ( QA(i), QB(i), FF, tol, debug )
      If ( abs ( Root - Qans(i) ) .gt. tol ) Then
@@ -130,7 +130,7 @@ Program test
 !====================================================================================================
 !
   FF  => Cubic_Function
-  tol = 1.0e-13_rkind
+  tol = 1.5e-14_rkind
   Do i = 1, Cdimen
      Root = FRD%Find_Root ( CA(i), CB(i), FF, tol, debug )
      If ( abs ( Root - Cans(i) ) .gt. tol ) Then
@@ -145,7 +145,7 @@ Program test
 ! Jenkins 5th degree
 !====================================================================================================
 !
-  tol = 1.0e-10_rkind
+  tol = 1.0e-14_rkind
   CRoot = FRD%Find_Root ( Mcof, tol, debug )
   If ( debug ) Then
      Write ( *, '(a)' ) 'Jenkins algorithm finished'
