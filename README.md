@@ -123,7 +123,9 @@ For the polynomial coefficient solution, just a single array (real or complex) i
 - 1: degree n
 - 2: degree n-1
 - 3: degree n-2
+
 ...
+
 - n: degree 1
 - n+1: degree 0
 ```fortran
