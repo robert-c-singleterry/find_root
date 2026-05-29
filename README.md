@@ -24,14 +24,14 @@ Public functions:
    * FP        - Pointer(Newton_Func_P): pointer to the derivative of F needed for the Newton algorithm
    * tolerance - rkind, Optional: a tolerance if different from 10^(-6)
    * debug     - Logical, Optional: a debug flag, If absent or the flag is .false., no debug is written.
-   * Results   - rkind: root between [A,B]
+   * Results   - rkind: real root between [A,B]
 - Find_Root ( A, B, FF, tolerence=, debug= )
    * A         - rkind: left  most boundary of the root finding search
    * B         - rkind: right most boundary of the root finding search
    * FF        - Pointer(False_Func): pointer to the false position function to find the root of
    * tolerance - rkind, Optional: a tolerance if different from 10^(-6)
    * debug     - Logical, Optional: a debug flag, If absent or the flag is .false., no debug is written.
-   * Results   - rkind: root between [A,B]
+   * Results   - rkind: real root between [A,B]
 - Find_Root ( Poly_Coeffs, tolerence=, debug= )
    * Poly_Coeffs - rkind: a real or complex array of coefficients from highest degree to lowest degree
    * tolerance   - rkind, Optional: a tolerance if different from 10^(-6)
