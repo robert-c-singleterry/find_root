@@ -10,8 +10,10 @@ Module find_root_data_mod
   Type Find_Root_Data
      Private
   Contains
-     Procedure, Private ::              Newton_Root_Find, False_Position_Root_Find
-     Generic,   Public  :: Find_Root => Newton_Root_Find, False_Position_Root_Find
+     Procedure, Private ::              Newton_Root_Find, False_Position_Root_Find, Jenkins_Root_Find
+     Generic,   Public  :: Find_Root => Newton_Root_Find, False_Position_Root_Find, Jenkins_Root_Find
+     Procedure, Private :: Polish_Root
+     Procedure, Private :: Check_Root
   End Type Find_Root_Data
 !
   Abstract Interface
@@ -61,6 +63,35 @@ Module find_root_data_mod
        Logical,          Optional, Intent(in)    :: debug
        Real(KIND=rkind)                          :: root
      End Function    False_Position_Root_Find
+!
+     Module Function Jenkins_Root_Find ( FRD, Poly_Coeffs, tolerance, debug ) Result ( roots )
+       Implicit None
+       Class ( Find_Root_Data ),                       Intent(inout) :: FRD
+       Class ( * ),                      Dimension(:), Intent(in)    :: Poly_Coeffs
+       Real(KIND=rkind), Optional,                     Intent(in)    :: tolerance
+       Logical,          Optional,                     Intent(in)    :: debug
+       Complex(KIND=rkind), Allocatable, Dimension(:)                :: roots
+     End Function    Jenkins_Root_Find
+!
+     Module Function Polish_Root ( FRD, Poly_Coeffs, Old_Root, tol, debug ) Result ( New_Root )
+       Implicit None
+       Class ( Find_Root_Data ),  Intent(inout) :: FRD
+       Class ( * ), Dimension(:), Intent(in)    :: Poly_Coeffs
+       Complex(KIND=rkind),       Intent(in)    :: Old_Root
+       Real(KIND=rkind),          Intent(in)    :: tol
+       Logical,                   Intent(in)    :: debug
+       Complex(KIND=rkind)                      :: New_Root
+     End Function    Polish_Root
+!
+     Module Function Check_Root ( FRD, Poly_Coeffs, Root, tol, debug ) Result ( Success )
+       Implicit None
+       Class ( Find_Root_Data ),  Intent(inout) :: FRD
+       Class ( * ), Dimension(:), Intent(in)    :: Poly_Coeffs
+       Complex(KIND=rkind),       Intent(in)    :: Root
+       Real(KIND=rkind),          Intent(in)    :: tol
+       Logical,                   Intent(in)    :: debug
+       Logical                                  :: Success
+     End Function    Check_Root
 !
   End Interface
 !
