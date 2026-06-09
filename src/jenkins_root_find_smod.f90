@@ -15,17 +15,7 @@ Contains
      Real(KIND=rkind), Allocatable, Dimension(:) :: coeffs_real, coeffs_imag
      Real(KIND=rkind), Allocatable, Dimension(:) :: roots_real,  roots_imag
      Character(LEN=1024)                         :: degree, found
-     Logical                                     :: error, debug_flag
-!
-!****************************************************************************************************
-! Set debug flag
-!****************************************************************************************************
-!
-     If ( Present ( debug ) ) Then
-        debug_flag = debug
-     Else
-        debug_flag = .false.
-     End If
+     Logical                                     :: error, nocheck_flag, debug_flag
 !
 !****************************************************************************************************
 ! Set tolerance for convergence and check
@@ -35,6 +25,26 @@ Contains
         tol = tolerance
      Else
         tol = 1.0e-6_rkind
+     End If
+!
+!****************************************************************************************************
+! Set debug flag
+!****************************************************************************************************
+!
+     If ( Present ( nocheck ) ) Then
+        nocheck_flag = nocheck
+     Else
+        nocheck_flag = .false.
+     End If
+!
+!****************************************************************************************************
+! Set debug flag
+!****************************************************************************************************
+!
+     If ( Present ( debug ) ) Then
+        debug_flag = debug
+     Else
+        debug_flag = .false.
      End If
 !
 !****************************************************************************************************
@@ -159,11 +169,13 @@ Contains
 ! Check roots
 !****************************************************************************************************
 !
-     Do root = 1, Size(Poly_Coeffs)-1
-        If ( .not. FRD%Check_Root ( Poly_Coeffs, roots(root), tol, debug_flag ) ) Then
-           Error Stop "Jenkins_Root_Find: Check_Root failed"
-        End If
-     End Do
+     If ( .not. nocheck_flag ) Then
+        Do root = 1, Size(Poly_Coeffs)-1
+           If ( .not. FRD%Check_Root ( Poly_Coeffs, roots(root), tol, debug_flag ) ) Then
+              Error Stop "Jenkins_Root_Find: Check_Root failed"
+           End If
+        End Do
+     End If
 !
 !****************************************************************************************************
 ! End of the procedure

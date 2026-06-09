@@ -64,11 +64,12 @@ Module find_root_data_mod
        Real(KIND=rkind)                          :: root
      End Function    False_Position_Root_Find
 !
-     Module Function Jenkins_Root_Find ( FRD, Poly_Coeffs, tolerance, debug ) Result ( roots )
+     Module Function Jenkins_Root_Find ( FRD, Poly_Coeffs, tolerance, nocheck, debug ) Result ( roots )
        Implicit None
        Class ( Find_Root_Data ),                       Intent(inout) :: FRD
        Class ( * ),                      Dimension(:), Intent(in)    :: Poly_Coeffs
        Real(KIND=rkind), Optional,                     Intent(in)    :: tolerance
+       Logical,          Optional,                     Intent(in)    :: nocheck
        Logical,          Optional,                     Intent(in)    :: debug
        Complex(KIND=rkind), Allocatable, Dimension(:)                :: roots
      End Function    Jenkins_Root_Find

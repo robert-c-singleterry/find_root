@@ -35,7 +35,7 @@ Program test
   Integer(KIND=ikind)                                 :: i
   Real(KIND=rkind)                                    :: tol, Root
   Complex(KIND=rkind), Allocatable, Dimension(:)      :: CRoot
-  Logical                                             :: debug = .true.
+  Logical                                             :: debug = .false.
 !
   Procedure ( False_Func    ), Pointer                :: FF  => null()
   Procedure ( Newton_Func   ), Pointer                :: NF  => null()
