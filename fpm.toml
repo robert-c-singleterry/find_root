@@ -5,10 +5,8 @@ author = ["Robert Singleterry"]
 maintainer = "robert.c.singleterry@gmail.com"
 copyright = "2026 Robert Singleterry"
 
-[[test]]
-name = "test"
-source-dir = "test"
-main = "test.f90"
+[build]
+link = ["lapack", "blas"]
 
 [fortran]
 implicit-external = true
@@ -16,3 +14,10 @@ implicit-external = true
 [dependencies]
 kind_parameters   = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git" }
 polyroots-fortran = { git="https://github.com/jacobwilliams/polyroots-fortran.git"        }
+
+[[test]]
+name = "test"
+source-dir = "test"
+main = "test.f90"
+[dev-dependencies]
+cla             = { git = "git@gitlab.com:robert.singleterry-group/cla.git"             }

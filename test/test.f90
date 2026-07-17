@@ -145,8 +145,8 @@ Program test
 ! Jenkins 5th degree
 !====================================================================================================
 !
-  tol = 1.0e-14_rkind
-  CRoot = FRD%Find_Root ( Mcof, tol, debug )
+  tol = 2.0e-14_rkind
+  CRoot = FRD%Find_Root ( Mcof, tol, .false., debug )
   If ( debug ) Then
      Write ( *, '(a)' ) 'Jenkins algorithm finished'
   End If
