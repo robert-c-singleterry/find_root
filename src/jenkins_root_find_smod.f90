@@ -178,6 +178,15 @@ Contains
      End If
 !
 !****************************************************************************************************
+! Deallocate memory for gfortran
+!****************************************************************************************************
+!
+     If ( Allocated ( coeffs_real ) ) Deallocate ( coeffs_real )
+     If ( Allocated ( coeffs_real ) ) Deallocate ( roots_real  )
+     If ( Allocated ( coeffs_imag ) ) Deallocate ( coeffs_imag )
+     If ( Allocated ( roots_imag  ) ) Deallocate ( roots_imag  )
+!
+!****************************************************************************************************
 ! End of the procedure
 !****************************************************************************************************
 !
