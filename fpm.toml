@@ -12,8 +12,8 @@ link = ["lapack", "blas"]
 implicit-external = true
 
 [dependencies]
-kind_parameters   = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git" }
-polyroots-fortran = { git="https://github.com/jacobwilliams/polyroots-fortran.git"        }
+kind_parameters      = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git"      }
+my-polyroots-fortran = { git = "git@gitlab.com:robert.singleterry-group/my-polyroots-fortran.git" }
 
 [[test]]
 name = "test"
